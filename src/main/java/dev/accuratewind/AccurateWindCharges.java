@@ -21,7 +21,10 @@ public final class AccurateWindCharges extends JavaPlugin implements Listener {
                 || !(charge.getShooter() instanceof Player player)) return;
         double speed = charge.getVelocity().length();
         if (speed <= 0 || !Double.isFinite(speed)) return;
-        Vector direction = player.getEyeLocation().getDirection();
-        charge.setVelocity(direction.normalize().multiply(speed));
+        // Location direction is already a unit vector; eye position is not needed.
+        Vector direction = player.getLocation().getDirection();
+        charge.setVelocity(direction.multiply(speed));
+        // Paper reaches its 0.3-block projectile hit margin at age eight.
+        charge.setTicksLived(Math.max(charge.getTicksLived(), 8));
     }
 }
